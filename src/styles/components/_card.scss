@@ -34,14 +34,6 @@
     max-height: 100px;
     overflow: hidden;
     transition: max-height 0.3s ease;
-
-    @include tablet {
-      max-height: 140px;
-    }
-
-    @include desktop {
-      max-height: 140px;
-    }
   }
 
   &__paragraph + &__paragraph {
@@ -82,10 +74,10 @@
   }
 
   &__slider &__item {
-  display: flex;
-  width: 220px;
-  height: 68px;
-}
+    display: flex;
+    width: 220px;
+    height: 68px;
+  }
 }
 .card__text.is-expanded {
   max-height: 1000px;
