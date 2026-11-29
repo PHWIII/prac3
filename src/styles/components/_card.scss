@@ -33,13 +33,14 @@
   &__text {
     max-height: 100px;
     overflow: hidden;
+    transition: max-height 0.3s ease;
 
     @include tablet {
       max-height: 140px;
     }
 
     @include desktop {
-      max-height: none;
+      max-height: 140px;
     }
   }
 
@@ -54,11 +55,15 @@
     margin-top: 16px;
     padding-left: 8px;
     font-weight: 500;
+    border: none;
+    background: transparent;
+    cursor: pointer;
   }
 
   &__more-icon {
     width: auto;
     height: 14px;
+    transition: transform 0.3s ease;
   }
 
   &__picture {
@@ -75,4 +80,17 @@
       border-radius: 8px;
     }
   }
+
+  &__slider &__item {
+  display: flex;
+  width: 220px;
+  height: 68px;
+}
+}
+.card__text.is-expanded {
+  max-height: 1000px;
+}
+
+.card__more[aria-expanded='true'] .card__more-icon {
+  transform: rotate(180deg);
 }

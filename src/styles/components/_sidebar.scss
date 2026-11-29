@@ -5,13 +5,13 @@
   position: fixed;
   z-index: 20;
   inset: 0;
-  visibility: hidden;
+  display: none;
   background: rgba(255, 255, 255, 0.78);
   opacity: 0;
-  transition:
-    opacity 0.25s ease,
-    visibility 0.25s ease;
+  pointer-events: none;
   backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  transition: opacity 0.25s ease;
 }
 
 .sidebar {
@@ -208,12 +208,15 @@
 
 body.menu-open {
   overflow: hidden;
+
   .sidebar {
     transform: translateX(0);
   }
+
   .page-overlay {
-    visibility: visible;
+    display: block;
     opacity: 1;
+    pointer-events: auto;
   }
 }
 
@@ -244,7 +247,7 @@ body.menu-open {
   .sidebar__navigation {
     margin-top: 0;
   }
-  .page-overlay {
-    display: none;
-  }
+.page-overlay {
+  display: none !important;
+}
 }
