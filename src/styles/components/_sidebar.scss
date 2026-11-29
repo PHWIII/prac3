@@ -248,7 +248,9 @@ body.menu-open {
   .sidebar__navigation {
     margin-top: 0;
   }
-  .page-overlay {
+  body.menu-open .page-overlay {
     display: none !important;
+    opacity: 0;
+    pointer-events: none;
   }
 }
