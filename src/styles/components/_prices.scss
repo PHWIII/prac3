@@ -2,7 +2,7 @@
 @use '../mixins' as *;
 
 $price-columns-tablet: minmax(0, 1fr) 88px 100px 104px;
-$price-columns-desktop: minmax(0, 1fr) 120px 140px 124px;
+$price-columns-desktop: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) 124px;
 
 .prices {
   width: 100%;
@@ -53,8 +53,8 @@ $price-columns-desktop: minmax(0, 1fr) 120px 140px 124px;
       gap: 12px;
       padding: 16px;
       color: $color-muted;
-      font-size: 12px;
-      line-height: 16px;
+font-size: 13px;
+line-height: 18px;
     }
     @include desktop {
       grid-template-columns: $price-columns-desktop;
@@ -97,13 +97,15 @@ $price-columns-desktop: minmax(0, 1fr) 120px 140px 124px;
       padding: 18px 16px;
       border-top: 1px solid $color-border;
       border-radius: 0;
-      font-size: 12px;
-      line-height: 16px;
+font-size: 13px;
+line-height: 18px;
     }
     @include desktop {
       grid-template-columns: $price-columns-desktop;
       gap: 16px;
       padding: 18px 24px;
+      font-size: 13px;
+line-height: 18px;
     }
   }
 
@@ -170,35 +172,37 @@ $price-columns-desktop: minmax(0, 1fr) 120px 140px 124px;
     }
   }
 
-  &__pagination {
-    position: relative;
-    inset: auto;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin: 12px 0 8px;
+ &__pagination {
+  position: relative;
+  inset: auto;
+  display: flex;
+  width: 92px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 18px auto 8px;
 
-    @include tablet {
-      display: none;
-    }
-
-    .swiper-pagination-bullet {
-      width: 12px;
-      height: 12px;
-      margin: 0;
-      background: #ddd;
-      opacity: 1;
-    }
-    .swiper-pagination-bullet-active {
-      background: #b5b5b5;
-    }
+  @include tablet {
+    display: none;
   }
 
-  &__note {
-    max-width: 560px;
-    padding: 8px 16px 0;
-    font-size: 12px;
-    line-height: 16px;
+  .swiper-pagination-bullet {
+    width: 11px;
+    height: 11px;
+    margin: 0;
+    background: #ddd;
+    opacity: 1;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #b5b5b5;
+  }
+}
+&__note {
+  max-width: 560px;
+  padding: 8px 16px 0;
+  font-size: 14px;
+  line-height: 20px;
 
     @include tablet {
       padding: 16px 24px 0;

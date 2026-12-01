@@ -77,9 +77,11 @@
       gap: 16px 24px;
     }
 
-    @include desktop {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
+@include desktop {
+  width: 96%;
+  margin-inline: auto;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
     }
   }
 
@@ -177,32 +179,31 @@
   }
 
   &__pagination {
-    position: relative;
-    inset: auto;
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin: 12px 0 8px;
+  position: relative;
+  inset: auto;
+  display: flex;
+  width: 220px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 18px auto 8px;
 
-    @include tablet {
-      display: none;
-    }
-
-    .swiper-pagination-bullet {
-      width: 12px;
-      height: 12px;
-      margin: 0;
-      background: #ddd;
-      opacity: 1;
-    }
-
-    .swiper-pagination-bullet-active {
-      background: #b5b5b5;
-    }
+  @include tablet {
+    display: none;
   }
 
+  .swiper-pagination-bullet {
+    width: 11px;
+    height: 11px;
+    margin: 0;
+    background: #ddd;
+    opacity: 1;
+  }
+
+  .swiper-pagination-bullet-active {
+    background: #b5b5b5;
+  }
+}
   &__more {
     display: none;
     align-items: center;

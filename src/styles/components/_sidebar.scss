@@ -193,17 +193,20 @@
     gap: 8px;
   }
 
-  &__language {
-    color: $color-text;
-    font-size: 14px;
-    transition: color 0.18s ease;
-    &[aria-pressed='true'] {
-      color: $color-text;
-    }
-    &:hover {
-      color: $color-muted;
-    }
+&__language {
+  color: $color-text;
+  font-size: 14px;
+  font-weight: 400;
+  transition: color 0.18s ease, font-weight 0.18s ease;
+
+  &[aria-pressed='true'] {
+    font-weight: 700;
   }
+
+  &:hover {
+    color: $color-muted;
+  }
+}
 }
 
 body.menu-open {
