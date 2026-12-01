@@ -34,6 +34,8 @@
     max-height: 100px;
     overflow: hidden;
     transition: max-height 0.3s ease;
+
+    @include desktop { max-height: none; }
   }
 
   &__paragraph + &__paragraph {
@@ -50,6 +52,8 @@
     border: none;
     background: transparent;
     cursor: pointer;
+
+    @include desktop { display: none; }
   }
 
   &__more-icon {
@@ -73,11 +77,6 @@
     }
   }
 
-  &__slider &__item {
-    display: flex;
-    width: 220px;
-    height: 68px;
-  }
 }
 .card__text.is-expanded {
   max-height: 1000px;

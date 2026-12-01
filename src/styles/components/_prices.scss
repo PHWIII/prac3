@@ -1,0 +1,239 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+$price-columns-tablet: minmax(0, 1fr) 88px 100px 104px;
+$price-columns-desktop: minmax(0, 1fr) 120px 140px 124px;
+
+.prices {
+  width: 100%;
+  overflow: hidden;
+
+  &__heading {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    padding: 16px;
+    background: linear-gradient(90deg, #f0f0f0 0%, #fff 100%);
+    color: $color-muted;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    text-transform: uppercase;
+
+    @include tablet {
+      padding: 16px 24px;
+    }
+    @include desktop {
+      padding: 16px 32px;
+    }
+  }
+
+  &__slider {
+    position: relative;
+    padding: 16px 16px 0;
+    overflow: hidden;
+
+    @include tablet {
+      margin: 16px 24px 0;
+      padding: 0;
+      overflow: visible;
+      background: $color-white;
+    }
+    @include desktop {
+      margin: 16px 32px 0;
+    }
+  }
+
+  &__head {
+    display: none;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: $price-columns-tablet;
+      gap: 12px;
+      padding: 16px;
+      color: $color-muted;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    @include desktop {
+      grid-template-columns: $price-columns-desktop;
+      gap: 16px;
+      padding: 16px 24px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: stretch;
+
+    @include tablet {
+      display: block;
+    }
+  }
+
+  &__item {
+    box-sizing: border-box;
+    display: grid;
+    flex: 0 0 256px;
+    width: 256px;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'name name' 'price price' 'term order';
+    gap: 12px 8px;
+    align-items: end;
+    padding: 16px;
+    border-radius: 6px;
+    background: $color-white;
+    font-size: 14px;
+    line-height: 20px;
+
+    @include tablet {
+      grid-template-columns: $price-columns-tablet;
+      grid-template-areas: 'name price term order';
+      gap: 12px;
+      width: 100%;
+      align-items: center;
+      padding: 18px 16px;
+      border-top: 1px solid $color-border;
+      border-radius: 0;
+      font-size: 12px;
+      line-height: 16px;
+    }
+    @include desktop {
+      grid-template-columns: $price-columns-desktop;
+      gap: 16px;
+      padding: 18px 24px;
+    }
+  }
+
+  &__cell {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+
+    &--type--name {
+      grid-area: name;
+    }
+    &--type--price {
+      grid-area: price;
+    }
+    &--type--term {
+      grid-area: term;
+    }
+  }
+
+  &__label {
+    color: $color-muted;
+    font-size: 12px;
+    line-height: 16px;
+
+    @include tablet {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+
+  &__order {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    grid-area: order;
+    justify-self: end;
+    padding: 0 14px;
+    border-radius: 16px;
+    background: $color-pink;
+    color: $color-white;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &::after {
+      width: 6px;
+      height: 6px;
+      border-top: 2px solid $color-white;
+      border-right: 2px solid $color-white;
+      content: '';
+      transform: rotate(45deg);
+    }
+    &:hover {
+      background: $color-pink-dark;
+    }
+  }
+
+  &__pagination {
+    position: relative;
+    inset: auto;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 8px;
+
+    @include tablet {
+      display: none;
+    }
+
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      margin: 0;
+      background: #ddd;
+      opacity: 1;
+    }
+    .swiper-pagination-bullet-active {
+      background: #b5b5b5;
+    }
+  }
+
+  &__note {
+    max-width: 560px;
+    padding: 8px 16px 0;
+    font-size: 12px;
+    line-height: 16px;
+
+    @include tablet {
+      padding: 16px 24px 0;
+    }
+    @include desktop {
+      padding: 16px 32px 0;
+    }
+  }
+
+  &__offer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 16px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+
+    @include tablet {
+      margin: 16px 24px 24px;
+    }
+    @include desktop {
+      margin: 16px 32px 24px;
+    }
+
+    &::after {
+      width: 6px;
+      height: 6px;
+      border-top: 2px solid $color-pink;
+      border-right: 2px solid $color-pink;
+      content: '';
+      transform: rotate(45deg);
+    }
+    &:hover {
+      color: $color-muted;
+    }
+  }
+}

@@ -1,0 +1,199 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.types {
+  width: 100%;
+  overflow: hidden;
+
+  &__heading {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    padding: 16px;
+    background: linear-gradient(90deg, #f0f0f0 0%, #fff 100%);
+    color: $color-muted;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    text-transform: uppercase;
+
+    @include tablet {
+      padding: 16px 24px;
+    }
+    @include desktop {
+      padding: 16px 32px;
+    }
+  }
+
+  &__slider {
+    position: relative;
+    padding: 16px 16px 0;
+    overflow: hidden;
+
+    &::before,
+    &::after {
+      position: absolute;
+      top: 16px;
+      bottom: 0;
+      z-index: 2;
+      width: 16px;
+      content: '';
+      pointer-events: none;
+    }
+
+    &::before {
+      left: 0;
+      background: linear-gradient(to right, $color-background, rgba($color-background, 0));
+    }
+
+    &::after {
+      right: 0;
+      background: linear-gradient(to left, $color-background, rgba($color-background, 0));
+    }
+
+    @include tablet {
+      padding: 16px 24px 8px;
+      overflow: visible;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    @include desktop {
+      padding: 16px 32px 8px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: stretch;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+
+  &__item {
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 240px;
+    width: 240px;
+    height: 160px;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 16px;
+    border: 1px solid $color-border;
+    border-radius: 6px;
+    background: $color-white;
+    color: inherit;
+
+    @include tablet {
+      flex: none;
+      width: 100%;
+      min-width: 0;
+    }
+
+    &--hidden {
+      display: none;
+    }
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+
+  &__arrow {
+    position: relative;
+    align-self: flex-end;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid $color-pink;
+    border-radius: 50%;
+
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 7px;
+      height: 7px;
+      border-top: 2px solid $color-pink;
+      border-right: 2px solid $color-pink;
+      content: '';
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+  }
+
+  &__item:hover &__arrow,
+  &__item:focus-visible &__arrow {
+    background: $color-pink;
+    &::before {
+      border-color: $color-white;
+    }
+  }
+
+  &__pagination {
+    position: relative;
+    inset: auto;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 12px 0 8px;
+
+    @include tablet {
+      display: none;
+    }
+
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      margin: 0;
+      background: #ddd;
+      opacity: 1;
+    }
+    .swiper-pagination-bullet-active {
+      background: #b5b5b5;
+    }
+  }
+
+  &__more {
+    display: none;
+    align-items: center;
+    gap: 16px;
+    margin: 16px 24px 0;
+    padding-left: 8px;
+    color: $color-text;
+    font-size: 14px;
+    font-weight: 500;
+
+    @include tablet {
+      display: flex;
+    }
+    @include desktop {
+      margin: 16px 32px 24px;
+    }
+  }
+
+  &__more-icon {
+    width: 14px;
+    height: 14px;
+    background: url('../../assets/expand.svg') center / contain no-repeat;
+    transition: transform 0.3s ease;
+  }
+
+  &--expanded &__more-icon {
+    transform: rotate(180deg);
+  }
+}

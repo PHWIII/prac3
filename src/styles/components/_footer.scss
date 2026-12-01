@@ -1,0 +1,35 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 16px 32px;
+  border-top: 1px solid rgba($color-border, .65);
+  color: $color-muted;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 24px 32px;
+    text-align: left;
+  }
+  @include desktop { padding: 24px 32px 32px; }
+
+  &__link {
+    transition: color .2s ease;
+    &:hover { color: $color-text; }
+  }
+
+  &__disclaimer {
+    max-width: 280px;
+    @include tablet { text-align: right; }
+  }
+}

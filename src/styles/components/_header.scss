@@ -3,85 +3,42 @@
 
 .header {
   display: flex;
+  min-height: 88px;
   align-items: center;
   gap: 16px;
-  min-height: 88px;
   padding: 18px 16px;
   border-bottom: 1px solid $color-border;
-  background-color: $color-white;
+  background: $color-white;
 
   @include tablet { gap: 20px; padding: 18px 24px; }
   @include desktop { display: none; }
 
-  &__button { display: flex; flex-shrink: 0; }
-  &__button--type--contact { display: none; @include tablet { display: flex; } }
-  &__button--type--service { display: none; }
-  &__icon { width: 40px; height: 40px; }
-  &__logo-img { width: 98px; height: auto; }
-  &__divider { flex-shrink: 0; width: 1px; height: 30px; background-color: $color-border; }
-  &__divider--place--logo { display: none; @include tablet { display: block; } }
-  &__actions { display: flex; align-items: center; gap: 16px; margin-left: auto; }
- &__button {
+  &__button {
     display: flex;
-    flex-shrink: 0;
-
-    &--type--burger {
-      @include desktop {
-        display: none;
-      }
-    }
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
 
     &--type--contact {
       display: none;
-
-      @include tablet {
-        display: flex;
-      }
-    }
-
-    &--type--service {
-      @include desktop {
-        display: none;
-      }
+      @include tablet { display: flex; }
     }
   }
 
-  &__icon {
-    width: 40px;
-    height: auto;
-  }
-
-  &__logo-img {
-    width: 98px;
-    height: auto;
-  }
+  &__icon { width: 40px; height: auto; }
+  &__logo-img { width: 98px; height: auto; }
 
   &__divider {
-    flex-shrink: 0;
+    flex: 0 0 1px;
     width: 1px;
     height: 30px;
     margin-right: 4px;
-    background-color: $color-border;
-
-    @include tablet {
-      margin-left: 4px;
-    }
-
-    @include desktop {
-      display: none;
-    }
+    background: $color-border;
 
     &--place--logo {
       display: none;
       margin: 0;
-
-      @include tablet {
-        display: block;
-      }
-
-      @include desktop {
-        display: none;
-      }
+      @include tablet { display: block; }
     }
   }
 
@@ -90,10 +47,5 @@
     align-items: center;
     gap: 16px;
     margin-left: auto;
-
-    @include desktop {
-      margin-left: 0;
-    }
   }
-
 }

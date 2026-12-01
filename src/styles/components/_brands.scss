@@ -6,21 +6,20 @@
   overflow: hidden;
 
   &__heading {
-    min-height: 56px;
     display: flex;
+    min-height: 56px;
     align-items: center;
     padding: 16px;
     background: linear-gradient(90deg, #f0f0f0 0%, #fff 100%);
     color: $color-muted;
     font-size: 14px;
     font-weight: 400;
-    text-transform: uppercase;
     line-height: 20px;
+    text-transform: uppercase;
 
     @include tablet {
       padding: 16px 24px;
     }
-
     @include desktop {
       padding: 16px 32px;
     }
@@ -28,14 +27,9 @@
 
   &__slider {
     position: relative;
-    box-sizing: border-box;
     width: 100%;
     padding: 16px 16px 0;
     overflow: hidden;
-
-    .swiper-wrapper {
-      transition-timing-function: linear !important;
-    }
 
     &::before,
     &::after {
@@ -50,27 +44,49 @@
 
     &::before {
       left: 0;
-      background: linear-gradient(to right, #f8f8f8, transparent);
+      background: linear-gradient(to right, $color-background, rgba($color-background, 0));
     }
 
     &::after {
       right: 0;
-      background: linear-gradient(to left, #f8f8f8, transparent);
+      background: linear-gradient(to left, $color-background, rgba($color-background, 0));
+    }
+
+    @include tablet {
+      padding: 16px 24px 8px;
+      overflow: visible;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    @include desktop {
+      padding: 16px 32px 8px;
     }
   }
-
 
   &__list {
     display: flex;
     align-items: stretch;
+
+    @include tablet {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
   }
 
-
   &__item {
-    position: relative;
     box-sizing: border-box;
     display: flex;
-    flex-shrink: 0;
+    flex: 0 0 220px;
     width: 220px;
     height: 68px;
     align-items: center;
@@ -78,61 +94,45 @@
     padding: 12px 16px;
     border: 1px solid $color-border;
     border-radius: 6px;
-    background-color: $color-white;
+    background: $color-white;
     color: inherit;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
 
-    &:hover {
-      background-color: #f0f0f0;
+    @include tablet {
+      flex: none;
+      width: 100%;
+      min-width: 0;
+    }
+
+    &--hidden {
+      display: none;
     }
   }
-
-
-  &__slider &__item {
-    display: flex;
-    flex: 0 0 220px;
-    width: 220px;
-    min-width: 220px;
-    max-width: 220px;
-    height: 68px;
-  }
-
 
   &__logo {
     display: block;
     flex: 0 1 auto;
-    max-width: 110px;
-    max-height: 40px;
+    min-width: 0;
     width: auto;
     height: auto;
+    max-width: 110px;
+    max-height: 40px;
     margin-right: 12px;
     object-fit: contain;
     object-position: left center;
 
     &--apple {
       max-width: 32px;
-      max-height: 40px;
     }
-
-    &--lenovo {
-      color: #e2231a;
-      font-size: 20px;
-      font-weight: 700;
-    }
-
     &--dell {
       color: #007db8;
       font-size: 20px;
       font-weight: 700;
     }
-
     &--xiaomi {
       color: #ff6900;
       font-size: 20px;
       font-weight: 700;
     }
-
     &--lg {
       color: #a50034;
       font-size: 24px;
@@ -140,18 +140,17 @@
     }
   }
 
-
   &__arrow {
     position: relative;
-    display: flex;
+    display: block;
     flex: 0 0 40px;
     width: 40px;
     height: 40px;
-    align-items: center;
-    justify-content: center;
     border: 2px solid $color-pink;
     border-radius: 50%;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    transition:
+      background-color 0.2s ease,
+      transform 0.2s ease;
 
     &::before {
       position: absolute;
@@ -167,8 +166,9 @@
     }
   }
 
-  &__item:hover &__arrow {
-    background-color: $color-pink;
+  &__item:hover &__arrow,
+  &__item:focus-visible &__arrow {
+    background: $color-pink;
     transform: scale(1.05);
 
     &::before {
@@ -178,6 +178,7 @@
 
   &__pagination {
     position: relative;
+    inset: auto;
     display: flex;
     width: 100%;
     align-items: center;
@@ -185,33 +186,39 @@
     gap: 8px;
     margin: 12px 0 8px;
 
+    @include tablet {
+      display: none;
+    }
+
     .swiper-pagination-bullet {
       width: 12px;
       height: 12px;
-      margin: 0 !important;
-      background-color: #ddd;
+      margin: 0;
+      background: #ddd;
       opacity: 1;
     }
 
     .swiper-pagination-bullet-active {
-      background-color: #b5b5b5;
+      background: #b5b5b5;
     }
   }
-
 
   &__more {
     display: none;
     align-items: center;
     gap: 16px;
-    margin: 16px 16px 24px;
+    margin: 16px 24px 0;
     padding: 0 0 0 8px;
-    border: 0;
-    background: transparent;
     color: $color-text;
-    font-family: inherit;
     font-size: 14px;
     font-weight: 500;
-    cursor: pointer;
+
+    @include tablet {
+      display: flex;
+    }
+    @include desktop {
+      margin: 16px 32px 24px;
+    }
 
     &:hover {
       color: $color-muted;
@@ -220,165 +227,14 @@
 
   &__more-icon {
     display: block;
-    flex-shrink: 0;
+    flex: 0 0 14px;
     width: 14px;
     height: 14px;
-    background-image: url('../../assets/expand.svg');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
+    background: url('../../assets/expand.svg') center / contain no-repeat;
     transition: transform 0.3s ease;
   }
 
-  &.brands--expanded &__more-icon {
+  &--expanded &__more-icon {
     transform: rotate(180deg);
-  }
-
-
-@media (min-width: 530px){
-    &__slider {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 16px 24px 8px !important;
-      overflow: visible;
-
-      &::before,
-      &::after {
-        display: none;
-      }
-    }
-
-    &__slider &__list {
-      display: grid !important;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px 24px;
-      width: 100% !important;
-      transform: none !important;
-      transition: none !important;
-    }
-
-    &__slider &__item {
-      display: flex !important;
-      flex: none !important;
-      width: 100% !important;
-      min-width: 0 !important;
-      max-width: none !important;
-      height: 68px;
-      margin: 0 !important;
-      transform: none !important;
-    }
-
-    &__pagination {
-      display: none !important;
-    }
-
-    &__more {
-      display: flex;
-      margin: 16px 24px 24px;
-    }
-
-    &__item.is-hidden {
-      display: none !important;
-    }
-  }
-
-
-  @include desktop {
-    &__slider {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 16px 32px 8px !important;
-      overflow: visible;
-    }
-
-    &__slider &__list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      transform: none !important;
-      transition: none !important;
-    }
-
-    &__slider &__item {
-      transform: none !important;
-    }
-
-    &__more {
-      margin-left: 32px;
-    }
-  }
-}
-
-
-@media (min-width: 530px) {
-  .brands.brands--expanded .brands__item.is-hidden {
-    display: flex !important;
-  }
-}
-
-
-@media (max-width: 529px) {
-  .brands__slider {
-    overflow: hidden;
-  }
-
-
-  .brands__pagination.swiper-pagination {
-    position: relative !important;
-    inset: auto !important;
-    transform: none !important;
-
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-
-    width: 100% !important;
-    height: auto !important;
-    gap: 8px !important;
-
-    margin: 12px 0 8px !important;
-    padding: 0 !important;
-  }
-
-  .brands__pagination .swiper-pagination-bullet {
-    flex-shrink: 0;
-    margin: 0 !important;
-  }
-
-
-  .brands__slider::before {
-    left: 0;
-    background: linear-gradient(
-      to right,
-      #f8f8f8,
-      rgba(248, 248, 248, 0.65),
-      transparent
-    );
-  }
-
-  .brands__slider::after {
-    right: 0;
-    background: linear-gradient(
-      to left,
-      #f8f8f8,
-      rgba(248, 248, 248, 0.65),
-      transparent
-    );
-  }
-
-  .brands__slider .swiper-wrapper {
-    height: auto !important;
-  }
-
-  .brands__list {
-    align-items: stretch;
-  }
-}
-
-
-@media (min-width: 530px) {
-  .brands__slider::before,
-  .brands__slider::after,
-  .brands__pagination {
-    display: none !important;
   }
 }

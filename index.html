@@ -23,8 +23,8 @@
 
     <nav class="sidebar__navigation" aria-label="Разделы сайта">
       <ul class="sidebar__list">
-        <li class="sidebar__item"><a class="sidebar__link is-active" href="#repair" aria-current="page">Ремонт техники</a></li>
-        <li class="sidebar__item"><a class="sidebar__link" href="#services">Услуги и сервисы</a></li>
+        <li class="sidebar__item"><a class="sidebar__link" href="#repair">Ремонт техники</a></li>
+        <li class="sidebar__item"><a class="sidebar__link is-active" href="#services" aria-current="page">Услуги и сервисы</a></li>
         <li class="sidebar__item"><a class="sidebar__link" href="#corporate">Корпоративным клиентам</a></li>
         <li class="sidebar__item"><a class="sidebar__link" href="#sellers">Продавцам техники</a></li>
         <li class="sidebar__item"><a class="sidebar__link" href="#partners">Партнерам</a></li>
@@ -37,19 +37,19 @@
     <div class="sidebar__bottom">
 
 <div class="sidebar__contacts" aria-label="Связаться с нами">
-  <a class="sidebar__contact" href="tel:88008908900" aria-label="Позвонить">
+  <button class="sidebar__contact" type="button" data-modal-open="callback" aria-label="Заказать звонок">
     <img class="sidebar__contact-icon"
          src="./src/assets/call.svg"
          data-hover-icon="call"
          alt="">
-  </a>
+  </button>
 
-  <a class="sidebar__contact" href="mailto:mail@cps.com" aria-label="Написать сообщение">
+  <button class="sidebar__contact" type="button" data-modal-open="feedback" aria-label="Обратная связь">
     <img class="sidebar__contact-icon"
          src="./src/assets/chat.svg"
          data-hover-icon="chat"
          alt="">
-  </a>
+  </button>
 
   <a class="sidebar__contact" href="#profile" aria-label="Профиль">
     <img class="sidebar__contact-icon"
@@ -70,6 +70,7 @@
   </aside>
 
 
+<div class="page">
 <header class="header">
   <button class="header__button header__button--type--burger"
           type="button"
@@ -89,17 +90,15 @@
   </a>
 
   <div class="header__actions">
-    <a class="header__button header__button--type--contact" href="#">
-      <img class="header__icon" src="./src/assets/call.svg"
-           data-hover-icon="call" alt="Позвонить">
-    </a>
+    <button class="header__button header__button--type--contact" type="button" data-modal-open="callback" aria-label="Заказать звонок">
+      <img class="header__icon" src="./src/assets/call.svg" data-hover-icon="call" alt="">
+    </button>
 
-    <a class="header__button header__button--type--contact" href="#">
-      <img class="header__icon" src="./src/assets/chat.svg"
-           data-hover-icon="chat" alt="Чат">
-    </a>
+    <button class="header__button header__button--type--contact" type="button" data-modal-open="feedback" aria-label="Обратная связь">
+      <img class="header__icon" src="./src/assets/chat.svg" data-hover-icon="chat" alt="">
+    </button>
 
-    <a class="header__button header__button--type--contact" href="#">
+    <a class="header__button header__button--type--contact" href="#profile">
       <img class="header__icon" src="./src/assets/profile.svg"
            data-hover-icon="profile" alt="Профиль">
     </a>
@@ -146,7 +145,7 @@
     <nav class="nav">
       <ul class="nav__list">
         <li class="nav__item"><a class="nav__link nav__link--active" href="#">Ремонтируемые бренды</a></li>
-        <li class="nav__item"><a class="nav__link" href="#">Ремонтируемые устройства</a></li>
+        <li class="nav__item"><a class="nav__link" href="#">Дополнительные услуги</a></li>
         <li class="nav__item"><a class="nav__link" href="#">Цены на услуги</a></li>
         <li class="nav__item"><a class="nav__link" href="#">Адреса сервисных центров</a></li>
         <li class="nav__item"><a class="nav__link" href="#">Специальные цены</a></li>
@@ -160,10 +159,10 @@
           <p class="card__paragraph">Мы являемся авторизованным сервисным центром по ремонту техники Dell. Только у нас вы можете отремонтировать свой ноутбук Dell с официальной гарантией производителя.</p>
           <p class="card__paragraph">Мы успешно работаем с 1992 года и заслужили репутацию надежного партнера, что подтверждает большое количество постоянных клиентов. Мы гордимся тем, что к нам обращаются по рекомендациям и, в свою очередь, советуют нас родным и близким.</p>
         </div>
-        <div class="card__more">
+        <button class="card__more" type="button" aria-expanded="false">
           <img class="card__more-icon" src="./src/assets/expand.svg" alt="">
           <span class="card__more-text">Читать далее</span>
-        </div>
+        </button>
       </div>
       <div class="card__picture">
         <img class="card__image" src="./src/assets/company-gps.png" alt="Вывеска сервисного центра CPS">
@@ -245,8 +244,112 @@
   </button>
 </section>
 
-    
+<section class="types" aria-label="Ремонт различных видов техники">
+  <h2 class="types__heading">Ремонт различных видов техники</h2>
+  <div class="types__slider swiper">
+    <div class="types__list swiper-wrapper">
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт ноутбуков</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт планшетов</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт ПК</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт мониторов</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт смартфонов</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт телевизоров</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт принтеров</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт МФУ</span><span class="types__arrow" aria-hidden="true"></span></a>
+      <a class="types__item swiper-slide" href="#"><span class="types__name">Ремонт игровых консолей</span><span class="types__arrow" aria-hidden="true"></span></a>
+    </div>
+    <div class="swiper-pagination types__pagination"></div>
+  </div>
+  <button class="types__more" type="button" aria-expanded="false">
+    <span class="types__more-icon" aria-hidden="true"></span>
+    <span class="types__more-text">Показать все</span>
+  </button>
+</section>
+
+<section class="prices" aria-label="Цены на услуги">
+  <h2 class="prices__heading">Цены на услуги</h2>
+  <div class="prices__slider swiper">
+    <div class="prices__head" aria-hidden="true">
+      <span>Ремонтные услуги</span><span>Цена</span><span>Срок</span><span></span>
+    </div>
+    <ul class="prices__list swiper-wrapper">
+      <li class="prices__item swiper-slide">
+        <span class="prices__cell prices__cell--type--name"><span class="prices__label">Ремонтные услуги</span><span>Диагностика</span></span>
+        <span class="prices__cell prices__cell--type--price"><span class="prices__label">Цена</span><span>Бесплатно</span></span>
+        <span class="prices__cell prices__cell--type--term"><span class="prices__label">Срок</span><span>30 мин</span></span>
+        <a class="prices__order" href="#" data-modal-open="callback">Заказать</a>
+      </li>
+      <li class="prices__item swiper-slide">
+        <span class="prices__cell prices__cell--type--name"><span class="prices__label">Ремонтные услуги</span><span>Замена дисплея</span></span>
+        <span class="prices__cell prices__cell--type--price"><span class="prices__label">Цена</span><span>1 000 ₽</span></span>
+        <span class="prices__cell prices__cell--type--term"><span class="prices__label">Срок</span><span>30–120 мин</span></span>
+        <a class="prices__order" href="#" data-modal-open="callback">Заказать</a>
+      </li>
+      <li class="prices__item swiper-slide">
+        <span class="prices__cell prices__cell--type--name"><span class="prices__label">Ремонтные услуги</span><span>Замена полифонического динамика</span></span>
+        <span class="prices__cell prices__cell--type--price"><span class="prices__label">Цена</span><span>1 000 ₽</span></span>
+        <span class="prices__cell prices__cell--type--term"><span class="prices__label">Срок</span><span>30–120 мин</span></span>
+        <a class="prices__order" href="#" data-modal-open="callback">Заказать</a>
+      </li>
+      <li class="prices__item swiper-slide">
+        <span class="prices__cell prices__cell--type--name"><span class="prices__label">Ремонтные услуги</span><span>Тестирование с выдачей технического заключения</span></span>
+        <span class="prices__cell prices__cell--type--price"><span class="prices__label">Цена</span><span>1 000 ₽</span></span>
+        <span class="prices__cell prices__cell--type--term"><span class="prices__label">Срок</span><span>30–120 мин</span></span>
+        <a class="prices__order" href="#" data-modal-open="callback">Заказать</a>
+      </li>
+      <li class="prices__item swiper-slide">
+        <span class="prices__cell prices__cell--type--name"><span class="prices__label">Ремонтные услуги</span><span>Замена программного обеспечения</span></span>
+        <span class="prices__cell prices__cell--type--price"><span class="prices__label">Цена</span><span>1 000 ₽</span></span>
+        <span class="prices__cell prices__cell--type--term"><span class="prices__label">Срок</span><span>30–120 мин</span></span>
+        <a class="prices__order" href="#" data-modal-open="callback">Заказать</a>
+      </li>
+    </ul>
+    <div class="swiper-pagination prices__pagination"></div>
+  </div>
+  <p class="prices__note">Все цены указаны с учетом НДС. Стоимость ремонта указана на единичную услугу. Для получения коммерческого предложения на постоянное обслуживание, оставьте заявку.</p>
+  <a class="prices__offer" href="#" data-modal-open="feedback">Получить коммерческое предложение</a>
+</section>
+
   </main>
+
+
+<footer class="footer">
+  <p class="footer__copyright">© 2019 CPS<br>Разработано командой Apesong</p>
+  <a class="footer__link" href="#">Политика конфиденциальности</a>
+  <p class="footer__disclaimer">Информация, размещенная на данной странице, не является публичной офертой</p>
+</footer>
+</div>
+
+<div class="modal" id="modal-callback" role="dialog" aria-modal="true" aria-labelledby="modal-callback-title" aria-hidden="true">
+  <button class="modal__close" type="button" aria-label="Закрыть">
+    <img class="modal__close-icon" src="./src/assets/krest.svg" alt="">
+  </button>
+  <div class="modal__body">
+    <h2 class="modal__title" id="modal-callback-title">Заказать звонок</h2>
+    <form class="modal__form" action="#">
+      <input class="modal__input" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" autocomplete="tel" required>
+      <p class="modal__agreement">Нажимая «отправить», вы даете согласие на <a class="modal__link" href="#">обработку персональных данных</a> и соглашаетесь с нашей <a class="modal__link" href="#">политикой конфиденциальности</a></p>
+      <button class="modal__submit" type="submit">Отправить</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-feedback" role="dialog" aria-modal="true" aria-labelledby="modal-feedback-title" aria-hidden="true">
+  <button class="modal__close" type="button" aria-label="Закрыть">
+    <img class="modal__close-icon" src="./src/assets/krest.svg" alt="">
+  </button>
+  <div class="modal__body">
+    <h2 class="modal__title" id="modal-feedback-title">Обратная связь</h2>
+    <form class="modal__form" action="#">
+      <input class="modal__input" type="text" name="name" placeholder="Имя" aria-label="Имя" autocomplete="name">
+      <input class="modal__input" type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" autocomplete="tel" required>
+      <input class="modal__input" type="email" name="email" placeholder="Электронная почта" aria-label="Электронная почта" autocomplete="email">
+      <textarea class="modal__input modal__input--type--textarea" name="message" placeholder="Сообщение" aria-label="Сообщение"></textarea>
+      <p class="modal__agreement">Нажимая «отправить», вы даете согласие на <a class="modal__link" href="#">обработку персональных данных</a> и соглашаетесь с нашей <a class="modal__link" href="#">политикой конфиденциальности</a></p>
+      <button class="modal__submit" type="submit">Отправить</button>
+    </form>
+  </div>
+</div>
 
   <script type="module" src="./src/js/main.js"></script>
 </body>
